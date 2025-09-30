@@ -12,32 +12,32 @@ class ShoppingScreen extends StatefulWidget {
 class _ShoppingScreenState extends State<ShoppingScreen> {
   final List<Map<String, String>> products = [
     {
-      'title': 'Smartphone',
+      'title': 'product_smartphone',
       'image':
           'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400',
     },
     {
-      'title': 'Headphones',
+      'title': 'product_headphones',
       'image':
           'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400',
     },
     {
-      'title': 'Laptop',
+      'title': 'product_laptop',
       'image':
           'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400',
     },
     {
-      'title': 'Watch',
+      'title': 'product_watch',
       'image':
           'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400',
     },
     {
-      'title': 'Camera',
+      'title': 'product_camera',
       'image':
           'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400',
     },
     {
-      'title': 'Tablet',
+      'title': 'product_tablet',
       'image':
           'https://images.unsplash.com/photo-1561154464-82e9adf32764?w=400',
     },
@@ -62,37 +62,34 @@ class _ShoppingScreenState extends State<ShoppingScreen> {
     {
       'image':
           'https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=400',
-      'description': '50% OFF on all electronics',
+      'description': 'offer_50_off',
     },
     {
       'image':
           'https://images.unsplash.com/photo-1567581935884-3349723552ca?w=400',
-      'description': 'Buy 2 Get 1 Free on accessories',
+      'description': 'offer_buy_2_get_1',
     },
     {
       'image':
           'https://images.unsplash.com/photo-1560393464-5c69a73c5770?w=400',
-      'description': 'Free shipping on orders over \$50',
+      'description': 'offer_free_shipping',
     },
     {
       'image':
           'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400',
-      'description': 'Limited time: Up to 70% discount',
+      'description': 'offer_70_discount',
     },
     {
       'image':
           'https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=400',
-      'description': 'New arrivals with special prices',
+      'description': 'offer_new_arrivals',
     },
   ];
 
   void _addToCart(String productName) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(
-          'Item added to the cart',
-          style: GoogleFonts.suwannaphum(),
-        ),
+        content: Text('item_added_cart', style: GoogleFonts.suwannaphum()).tr(),
         duration: Duration(seconds: 2),
         backgroundColor: Colors.green,
       ),
@@ -198,7 +195,7 @@ class _ShoppingScreenState extends State<ShoppingScreen> {
                           child: Column(
                             children: [
                               Text(
-                                products[index]['title']!,
+                                products[index]['title']!.tr(),
                                 style: GoogleFonts.suwannaphum(
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,
@@ -268,14 +265,17 @@ class _ShoppingScreenState extends State<ShoppingScreen> {
                         ),
                       ),
                       Expanded(
-                        child: Padding(
+                        child: Container(
                           padding: EdgeInsets.all(15),
+                          alignment: Alignment.centerLeft,
                           child: Text(
-                            hotOffers[index]['description']!,
+                            hotOffers[index]['description']!.tr(),
                             style: GoogleFonts.suwannaphum(
                               fontSize: 16,
                               fontWeight: FontWeight.w500,
                             ),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
                       ),

@@ -24,5 +24,16 @@
   "close": "إغلاق",
   "our_products": "منتجاتنا",
   "hot_offers": "العروض الساخنة",
-  "item_added_cart": "تمت إضافة العنصر إلى السلة"
+  "item_added_cart": "تمت إضافة العنصر إلى السلة",
+  "product_smartphone": "هاتف ذكي",
+  "product_headphones": "سماعات",
+  "product_laptop": "حاسوب محمول",
+  "product_watch": "ساعة",
+  "product_camera": "كاميرا",
+  "product_tablet": "جهاز لوحي",
+  "offer_50_off": "خصم 50٪ على جميع الإلكترونيات",
+  "offer_buy_2_get_1": "اشترِ 2 واحصل على 1 مجانًا على الإكسسوارات",
+  "offer_free_shipping": "شحن مجاني للطلبات التي تزيد عن 50 دولارًا",
+  "offer_70_discount": "لفترة محدودة: خصم يصل إلى 70٪",
+  "offer_new_arrivals": "وصلت حديثًا بأسعار خاصة"
 }

@@ -28,13 +28,9 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Shopping App',
       theme: ThemeData(
-        // colorScheme: ColorScheme.fromSeed(seedColor: Colors.cyan),
         primarySwatch: Colors.blue,
         scaffoldBackgroundColor: Colors.white,
-        // appBarTheme: AppBarTheme(
-        //   backgroundColor: ColorScheme.fromSeed(seedColor: Colors.cyan).primary,
-        //   foregroundColor: Colors.white,
-        // ),
+        appBarTheme: AppBarTheme(foregroundColor: Colors.white),
       ),
       initialRoute: AppRoutes.welcome,
       routes: AppRoutes.getRoutes(),

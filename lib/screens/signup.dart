@@ -1,6 +1,7 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:shopping_app/routes.dart';
+import 'package:shopping_app/screens/shopping.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -31,21 +32,34 @@ class _SignUpScreenState extends State<SignUpScreen> {
         context: context,
         builder: (context) => AlertDialog(
           title: Text(
-            'Success',
+            'success'.tr(),
             style: GoogleFonts.suwannaphum(fontWeight: FontWeight.bold),
           ),
           content: Text(
-            'Account created successfully',
+            'account_created'.tr(),
             style: GoogleFonts.suwannaphum(),
           ),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop();
-                Navigator.pushReplacementNamed(context, AppRoutes.shopping);
+                Navigator.of(context).pushReplacement(
+                  PageRouteBuilder(
+                    transitionDuration: Duration(milliseconds: 500),
+                    pageBuilder: (context, animation, secondaryAnimation) =>
+                        ShoppingScreen(),
+                    transitionsBuilder:
+                        (context, animation, secondaryAnimation, child) {
+                          return FadeTransition(
+                            opacity: animation,
+                            child: child,
+                          );
+                        },
+                  ),
+                );
               },
               child: Text(
-                'Close',
+                'close'.tr(),
                 style: GoogleFonts.suwannaphum(color: Colors.blue),
               ),
             ),
@@ -60,13 +74,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Sign Up',
+          'sign_up',
           style: GoogleFonts.suwannaphum(
             fontSize: 22,
             fontWeight: FontWeight.bold,
             color: Colors.white,
           ),
-        ),
+        ).tr(),
         backgroundColor: Colors.blue,
       ),
       body: SingleChildScrollView(
@@ -78,20 +92,20 @@ class _SignUpScreenState extends State<SignUpScreen> {
             children: [
               SizedBox(height: 20),
               Text(
-                'Create Account',
+                'create_account',
                 style: GoogleFonts.suwannaphum(
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
                   color: Colors.blue[800],
                 ),
                 textAlign: TextAlign.center,
-              ),
+              ).tr(),
               SizedBox(height: 30),
               //* Full Name
               TextFormField(
                 controller: _nameController,
                 decoration: InputDecoration(
-                  labelText: 'Full Name',
+                  labelText: 'full_name'.tr(),
                   labelStyle: GoogleFonts.suwannaphum(),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
@@ -100,10 +114,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Please enter your name';
+                    return 'please_enter_name'.tr();
                   }
                   if (value[0] != value[0].toUpperCase()) {
-                    return 'First letter must be uppercase';
+                    return 'first_letter_uppercase'.tr();
                   }
                   return null;
                 },
@@ -113,7 +127,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               TextFormField(
                 controller: _emailController,
                 decoration: InputDecoration(
-                  labelText: 'Email',
+                  labelText: 'email'.tr(),
                   labelStyle: GoogleFonts.suwannaphum(),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
@@ -123,10 +137,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 keyboardType: TextInputType.emailAddress,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Please enter your email';
+                    return 'please_enter_email'.tr();
                   }
                   if (!value.contains('@')) {
-                    return 'Email must include @';
+                    return 'email_must_include'.tr();
                   }
                   return null;
                 },
@@ -136,7 +150,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               TextFormField(
                 controller: _passwordController,
                 decoration: InputDecoration(
-                  labelText: 'Password',
+                  labelText: 'password'.tr(),
                   labelStyle: GoogleFonts.suwannaphum(),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
@@ -146,10 +160,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 obscureText: true,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Please enter your password';
+                    return 'please_enter_password'.tr();
                   }
                   if (value.length < 6) {
-                    return 'Password must be at least 6 characters';
+                    return 'password_length'.tr();
                   }
                   return null;
                 },
@@ -159,7 +173,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               TextFormField(
                 controller: _confirmPasswordController,
                 decoration: InputDecoration(
-                  labelText: 'Confirm Password',
+                  labelText: 'confirm_password'.tr(),
                   labelStyle: GoogleFonts.suwannaphum(),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
@@ -169,10 +183,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 obscureText: true,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Please confirm your password';
+                    return 'please_confirm_password'.tr();
                   }
                   if (value != _passwordController.text) {
-                    return 'Passwords must match';
+                    return 'passwords_must_match'.tr();
                   }
                   return null;
                 },
@@ -190,13 +204,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     ),
                   ),
                   child: Text(
-                    'Sign Up',
+                    'sign_up',
                     style: GoogleFonts.suwannaphum(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
                     ),
-                  ),
+                  ).tr(),
                 ),
               ),
             ],

@@ -5,10 +5,10 @@ import 'package:shopping_app/screens/signin.dart';
 import 'package:shopping_app/screens/shopping.dart';
 
 class AppRoutes {
-  static const String welcome = '/';
-  static const String signup = '/signup';
-  static const String signin = '/signin';
-  static const String shopping = '/shopping';
+  static const String welcome = '/',
+      signup = '/signup',
+      signin = '/signin',
+      shopping = '/shopping';
 
   static Map<String, WidgetBuilder> getRoutes() {
     return {

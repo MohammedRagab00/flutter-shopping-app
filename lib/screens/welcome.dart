@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shopping_app/routes.dart';
@@ -10,13 +11,13 @@ class WelcomeScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Shopping App',
+          'app_title',
           style: GoogleFonts.suwannaphum(
             fontSize: 24,
             fontWeight: FontWeight.bold,
             color: Colors.white,
           ),
-        ),
+        ).tr(),
         centerTitle: true,
         backgroundColor: Colors.blue,
       ),
@@ -30,7 +31,7 @@ class WelcomeScreen extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  //* Local image placeholder (you need to add this to assets)
+                  //* Local image
                   Container(
                     width: 150,
                     height: 150,
@@ -38,13 +39,7 @@ class WelcomeScreen extends StatelessWidget {
                       color: Colors.grey[300],
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: Icon(
-                      Icons.shopping_bag,
-                      size: 80,
-                      color: Colors.blue,
-                    ),
-                    /*
-                    ClipRRect(
+                    child: ClipRRect(
                       borderRadius: BorderRadius.circular(10),
                       child: Image.asset(
                         'assets/images/hat.png',
@@ -57,7 +52,6 @@ class WelcomeScreen extends StatelessWidget {
                         },
                       ),
                     ),
-                    */
                   ),
                   SizedBox(width: 20),
                   //* Online image
@@ -70,7 +64,7 @@ class WelcomeScreen extends StatelessWidget {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(10),
                       child: Image.network(
-                        'https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=400',
+                        'https://placehold.co/400x400/png',
                         fit: BoxFit.cover,
                         errorBuilder: (context, error, stackTrace) {
                           return Container(
@@ -86,23 +80,23 @@ class WelcomeScreen extends StatelessWidget {
               SizedBox(height: 40),
               //* Welcome text
               Text(
-                'Welcome to Our Store',
+                'welcome',
                 style: GoogleFonts.suwannaphum(
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
                   color: Colors.blue[800],
                 ),
                 textAlign: TextAlign.center,
-              ),
+              ).tr(),
               SizedBox(height: 10),
               Text(
-                'Shop the best products at great prices',
+                'welcome_subtitle',
                 style: GoogleFonts.suwannaphum(
                   fontSize: 16,
                   color: Colors.grey[700],
                 ),
                 textAlign: TextAlign.center,
-              ),
+              ).tr(),
               SizedBox(height: 50),
               //* Sign Up button
               SizedBox(
@@ -119,13 +113,13 @@ class WelcomeScreen extends StatelessWidget {
                     ),
                   ),
                   child: Text(
-                    'Sign Up',
+                    'sign_up',
                     style: GoogleFonts.suwannaphum(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
                     ),
-                  ),
+                  ).tr(),
                 ),
               ),
               SizedBox(height: 15),
@@ -144,14 +138,36 @@ class WelcomeScreen extends StatelessWidget {
                     ),
                   ),
                   child: Text(
-                    'Sign In',
+                    'sign_in',
                     style: GoogleFonts.suwannaphum(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: Colors.blue,
                     ),
-                  ),
+                  ).tr(),
                 ),
+              ),
+              //* Language Switcher
+              SizedBox(height: 30),
+              DropdownButton<Locale>(
+                value: context.locale,
+                icon: Icon(Icons.language, color: Colors.blue),
+                underline: SizedBox(),
+                onChanged: (Locale? newLocale) {
+                  if (newLocale != null) {
+                    context.setLocale(newLocale);
+                  }
+                },
+                items: [
+                  DropdownMenuItem(
+                    value: Locale('en', 'US'),
+                    child: Text('English ', style: GoogleFonts.suwannaphum()),
+                  ),
+                  DropdownMenuItem(
+                    value: Locale('ar', 'EG'),
+                    child: Text('العربية', style: GoogleFonts.suwannaphum()),
+                  ),
+                ],
               ),
             ],
           ),

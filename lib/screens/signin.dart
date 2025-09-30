@@ -1,6 +1,7 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:shopping_app/routes.dart';
+import 'package:shopping_app/screens/shopping.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
@@ -27,23 +28,36 @@ class _SignInScreenState extends State<SignInScreen> {
         context: context,
         builder: (context) => AlertDialog(
           title: Text(
-            'Success',
+            'success',
             style: GoogleFonts.suwannaphum(fontWeight: FontWeight.bold),
-          ),
+          ).tr(),
           content: Text(
-            'Account sign-in successfully',
+            'account_signin',
             style: GoogleFonts.suwannaphum(),
-          ),
+          ).tr(),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop();
-                Navigator.pushReplacementNamed(context, AppRoutes.shopping);
+                Navigator.of(context).pushReplacement(
+                  PageRouteBuilder(
+                    transitionDuration: Duration(milliseconds: 500),
+                    pageBuilder: (context, animation, secondaryAnimation) =>
+                        ShoppingScreen(),
+                    transitionsBuilder:
+                        (context, animation, secondaryAnimation, child) {
+                          return FadeTransition(
+                            opacity: animation,
+                            child: child,
+                          );
+                        },
+                  ),
+                );
               },
               child: Text(
-                'Close',
+                'close',
                 style: GoogleFonts.suwannaphum(color: Colors.blue),
-              ),
+              ).tr(),
             ),
           ],
         ),
@@ -56,13 +70,13 @@ class _SignInScreenState extends State<SignInScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Sign In',
+          'sign_in',
           style: GoogleFonts.suwannaphum(
             fontSize: 22,
             fontWeight: FontWeight.bold,
             color: Colors.white,
           ),
-        ),
+        ).tr(),
         backgroundColor: Colors.blue,
       ),
       body: SingleChildScrollView(
@@ -74,20 +88,20 @@ class _SignInScreenState extends State<SignInScreen> {
             children: [
               SizedBox(height: 40),
               Text(
-                'Welcome Back',
+                'welcome_back',
                 style: GoogleFonts.suwannaphum(
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
                   color: Colors.blue[800],
                 ),
                 textAlign: TextAlign.center,
-              ),
+              ).tr(),
               SizedBox(height: 40),
               //* Email
               TextFormField(
                 controller: _emailController,
                 decoration: InputDecoration(
-                  labelText: 'Email',
+                  labelText: 'email'.tr(),
                   labelStyle: GoogleFonts.suwannaphum(),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
@@ -97,10 +111,10 @@ class _SignInScreenState extends State<SignInScreen> {
                 keyboardType: TextInputType.emailAddress,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Please enter your email';
+                    return 'please_enter_email'.tr();
                   }
                   if (!value.contains('@')) {
-                    return 'Email must include @';
+                    return 'email_must_include'.tr();
                   }
                   return null;
                 },
@@ -110,7 +124,7 @@ class _SignInScreenState extends State<SignInScreen> {
               TextFormField(
                 controller: _passwordController,
                 decoration: InputDecoration(
-                  labelText: 'Password',
+                  labelText: 'password'.tr(),
                   labelStyle: GoogleFonts.suwannaphum(),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
@@ -120,10 +134,10 @@ class _SignInScreenState extends State<SignInScreen> {
                 obscureText: true,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Please enter your password';
+                    return 'please_enter_password'.tr();
                   }
                   if (value.length < 6) {
-                    return 'Password must be at least 6 characters';
+                    return 'password_length'.tr();
                   }
                   return null;
                 },
@@ -141,13 +155,13 @@ class _SignInScreenState extends State<SignInScreen> {
                     ),
                   ),
                   child: Text(
-                    'Sign In',
+                    'sign_in',
                     style: GoogleFonts.suwannaphum(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
                     ),
-                  ),
+                  ).tr(),
                 ),
               ),
             ],
